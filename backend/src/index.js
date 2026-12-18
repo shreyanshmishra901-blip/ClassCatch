@@ -60,8 +60,12 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(env.port, () => {
-  console.log(`ClassCatch backend running on http://localhost:${env.port}`);
-  console.log(`Storage mode: ${storageBackend()}`);
-});
+export { app };
+
+if (!process.env.VERCEL) {
+  app.listen(env.port, () => {
+    console.log(`ClassCatch backend running on http://localhost:${env.port}`);
+    console.log(`Storage mode: ${storageBackend()}`);
+  });
+}
 
