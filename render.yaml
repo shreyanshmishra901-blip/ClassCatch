@@ -9,11 +9,11 @@ services:
       - key: PORT
         value: 5000
       - key: FRONTEND_URL
-        sync: false
+        value: https://classcatch-frontend.onrender.com
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-4-hydrogen
+        value: gemini-2.5-flash
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
@@ -24,4 +24,22 @@ services:
         sync: false
       - key: GOOGLE_REDIRECT_URI
         sync: false
+
+  - type: web
+    name: classcatch-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://classcatch-backend.onrender.com
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
 
